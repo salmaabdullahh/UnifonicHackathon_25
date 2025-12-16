@@ -1,0 +1,60 @@
+version: '3.8'
+services:
+  # Elasticsearch for TheHive (required for TheHive 5.x)
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.12.0
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+    ports:
+      - "9200:9200"
+    volumes:
+      - ./elasticsearch-data:/usr/share/elasticsearch/data
+
+  # MISP
+  misp:
+    image: harvarditsecurity/misp:latest
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      - MISP_ADMIN_EMAIL=admin@localhost
+      - MISP_ADMIN_PASSWORD=admin
+    volumes:
+      - ./misp-data:/var/www/MISP
+
+  # TheHive
+  thehive:
+    image: strangebee/thehive:5.2
+    ports:
+      - "9000:9000"
+    depends_on:
+      - elasticsearch
+      - misp
+    environment:
+      # Initial admin user creation
+      - THEHIVE_INITIAL_ADMIN_LOGIN=admin
+      - THEHIVE_INITIAL_ADMIN_PASSWORD=admin
+      - THEHIVE_INITIAL_ADMIN_EMAIL=admin@demo.local
+      - THEHIVE_INITIAL_ADMIN_NAME=Administrator
+      # Elasticsearch configuration
+      - THEHIVE_ELASTICSEARCH_URL=http://elasticsearch:9200
+    volumes:
+      - ./thehive-data/db:/data/db
+      - ./thehive-data/files:/data/files
+
+  # Zeek (PCAP analysis)
+  zeek:
+    image: blacktop/zeek:latest
+    volumes:
+      - ./pcaps:/pcaps:ro
+      - ./zeek-logs:/logs
+    command: zeek -r /pcaps/sample.pcap Log::default_logdir=/logs
+
+  # Suricata (PCAP analysis)
+  suricata:
+    image: jasonish/suricata:latest
+    volumes:
+      - ./suricata-logs:/var/log/suricata
+      - ./pcaps:/pcaps:ro
+    command: -r /pcaps/sample.pcap
