@@ -64,3 +64,39 @@
 2025-12-16 13:42:10,093 INFO spawned: 'workers' with pid 354
 2025-12-16 13:42:10,100 INFO exited: workers (exit status 127; not expected)
 2025-12-16 13:42:10,103 INFO gave up: workers entered FATAL state, too many start retries too quickly
+2025-12-24 08:53:50,155 CRIT Supervisor running as root (no user in config file)
+2025-12-24 08:53:50,172 INFO supervisord started with pid 1
+2025-12-24 08:53:51,177 INFO spawned: 'master' with pid 10
+2025-12-24 08:53:51,182 INFO spawned: 'workers' with pid 11
+2025-12-24 08:53:51,185 INFO spawned: 'syslog-ng' with pid 12
+2025-12-24 08:53:51,189 INFO spawned: 'apache2' with pid 13
+2025-12-24 08:53:51,195 INFO spawned: 'cron' with pid 14
+2025-12-24 08:53:51,202 INFO spawned: 'misp-modules' with pid 15
+2025-12-24 08:53:51,207 INFO spawned: 'mysqld_safe' with pid 16
+2025-12-24 08:53:51,213 INFO spawned: 'redis-server' with pid 17
+2025-12-24 08:53:51,241 INFO exited: workers (exit status 127; not expected)
+2025-12-24 08:53:51,323 INFO success: misp-modules entered RUNNING state, process has stayed up for > than 0 seconds (startsecs)
+2025-12-24 08:53:51,337 INFO exited: apache2 (exit status 0; not expected)
+2025-12-24 08:53:51,874 INFO exited: mysqld_safe (exit status 0; not expected)
+2025-12-24 08:53:51,920 INFO exited: misp-modules (exit status 0; expected)
+2025-12-24 08:53:52,967 INFO success: master entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-12-24 08:53:52,985 INFO spawned: 'workers' with pid 187
+2025-12-24 08:53:52,992 INFO success: syslog-ng entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-12-24 08:53:53,015 INFO spawned: 'apache2' with pid 188
+2025-12-24 08:53:53,032 INFO success: cron entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-12-24 08:53:53,059 INFO spawned: 'mysqld_safe' with pid 189
+2025-12-24 08:53:53,079 INFO success: redis-server entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-12-24 08:53:53,086 INFO exited: workers (exit status 127; not expected)
+2025-12-24 08:53:53,172 INFO exited: apache2 (exit status 0; not expected)
+2025-12-24 08:53:54,243 INFO success: mysqld_safe entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-12-24 08:53:55,117 INFO spawned: 'workers' with pid 331
+2025-12-24 08:53:55,163 INFO exited: workers (exit status 127; not expected)
+2025-12-24 08:53:55,199 INFO spawned: 'apache2' with pid 336
+2025-12-24 08:53:55,817 INFO exited: apache2 (exit status 0; not expected)
+2025-12-24 08:53:56,356 INFO exited: mysqld_safe (exit status 0; expected)
+2025-12-24 08:53:58,364 INFO spawned: 'workers' with pid 351
+2025-12-24 08:53:58,374 INFO exited: workers (exit status 127; not expected)
+2025-12-24 08:53:58,376 INFO gave up: workers entered FATAL state, too many start retries too quickly
+2025-12-24 08:53:59,383 INFO spawned: 'apache2' with pid 352
+2025-12-24 08:53:59,445 INFO exited: apache2 (exit status 0; not expected)
+2025-12-24 08:54:00,454 INFO gave up: apache2 entered FATAL state, too many start retries too quickly
