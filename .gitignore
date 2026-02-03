@@ -1,0 +1,54 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv
+
+# Environment variables (IMPORTANT - don't commit API keys!)
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Docker data (too large and regenerated)
+elasticsearch-data/
+thehive-data/
+misp-data/
+suricata-logs/
+zeek-logs/
+logs/
+
+# Large log files - CRITICAL!
+*.log
+data/zeek/*.log
+data/**/*.log
+
+# Generated logs
+*.log
+
+# PCAP files (usually large)
+*.pcap
+*.pcapng
+pcaps/*.pcap
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints
+
+# Distribution / packaging
+dist/
+build/
+*.egg-info/
